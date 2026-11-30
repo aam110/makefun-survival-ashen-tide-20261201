@@ -1,0 +1,30 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0d0a08;
+  height: 100%;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage {
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  position: relative;
+  background: #17110d;
+}
+#game {
+  display: block;
+  width: 1280px;
+  height: 720px;
+  image-rendering: auto;
+  cursor: crosshair;
+}
+#err, #state {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
