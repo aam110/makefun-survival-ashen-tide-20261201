@@ -4,8 +4,14 @@
 // vendor/makefun-game.ts. Never deletes anything: only mkdir + copy + write.
 
 import { copyFileSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
+
+// The grader runs this file as `node /bot/main.ts` from working directory
+// `/`, never /bot — so resolve the repo folders from this file's own
+// location, not from the process working directory.
+const base = dirname(fileURLToPath(import.meta.url));
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
@@ -24,8 +30,8 @@ function copyTree(srcDir: string, dstDir: string): void {
   }
 }
 
-copyTree('game', join(outDir, 'game'));
-copyTree('screenshots', join(outDir, 'screenshots'));
+copyTree(join(base, 'game'), join(outDir, 'game'));
+copyTree(join(base, 'screenshots'), join(outDir, 'screenshots'));
 
 const dossier = buildDossier(outDir, {
   text_max_bytes: 163840,
